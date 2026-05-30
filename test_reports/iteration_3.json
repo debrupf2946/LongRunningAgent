@@ -1,0 +1,51 @@
+{
+  "summary": "Iteration 3 backend testing for SOW Copilot persistent threaded chat + SOW versioning. 19/21 tests passed. Found 1 CRITICAL bug: SOW version numbering uses len(existing)+1 instead of max(version)+1, which CREATES COLLISIONS/OVERWRITES when version files are non-contiguous (e.g. seeded v5,v6 -> next generated is v3 then v4, silently overwriting). The 1 other failure (test_honda_meetings_list) is a pre-existing flaky test caused by left-over in-progress simulated meetings; not regression-introduced by this iteration.",
+  "backend_issues": {
+    "critical": [
+      {
+        "endpoint": "POST /api/clients/{name}/chat (Generate SOW) and POST /api/clients/{name}/sow/generate",
+        "issue": "SOW version numbering bug in generate_sow_internal (server.py ~lines 815-816). Uses `version = f\"v{len(existing) + 1}\"` which produces collisions when version sequence has gaps. With seeded v5+v6 (count=2), first new SOW becomes v3 (OVERWRITES existing v3 if it ever existed and creates a new file out of order). Second new SOW becomes v4. This contradicts the requested behavior (next should be v7). Multiple duplicate 'sow_generated' timeline events confirm overwrites (e.g. two 'SOW v3 generated' entries). FIX: compute max integer version from filenames and add 1: `max_v = max((int(p.stem.split('_v')[-1]) for p in sow_dir.glob('SOW_draft_v*.pdf')), default=0); version = f\"v{max_v + 1}\"`.",
+        "priority": "CRITICAL"
+      }
+    ],
+    "minor": [
+      {
+        "endpoint": "GET /api/clients/honda/meetings",
+        "issue": "Pre-existing flaky test (test_honda_meetings_list) — asserts all meetings with id starting '2026-' have status=='done'. Prior test runs (incl. test_meeting_start_and_status from previous iteration) left simulated meeting folders that never advanced past 'recording' stage because the watcher loop was abandoned. Not caused by this iteration's changes but should be addressed by either (a) restricting the assertion to known seed meeting ids, or (b) cleaning up simulated meeting folders post-test."
+      }
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_sow_copilot.py",
+    "/app/test_reports/pytest/iter3_results.xml"
+  ],
+  "action_items": [
+    "FIX CRITICAL: Replace `version = f\"v{len(existing) + 1}\"` with max-version-based numbering in generate_sow_internal so next version after v5,v6 is v7, not v3.",
+    "Verify the fix preserves ALL historical PDFs (re-run iter3 tests + manual: generate two SOWs, ensure list returns v7, v8 in newest-first order along with v5,v6).",
+    "(Optional) Make test_honda_meetings_list resilient to leftover simulated meetings, or add teardown removing simulated meeting dirs created by test_meeting_start_and_status."
+  ],
+  "critical_code_review_comments": [
+    "server.py L815-816: list-length-based versioning is unsafe for any sparse sequence. This is the root cause of the failing test and contradicts the product requirement of preserving all historical SOWs.",
+    "server.py L1072: `f.stem.split('_v')[-1]` is fine for filename like SOW_draft_v6, but will break for any filename containing '_v' elsewhere; consider regex `r'_v(\\d+)$'` for robustness.",
+    "server.py L656: title derivation truncates at 60 chars and appends '…' if len(message) > 60. Edge case: a 60-char message gets no ellipsis but exactly 61 does — minor cosmetic.",
+    "server.py L660: SOW intent detection (`'generate' in msg_lower and 'sow' in msg_lower`) will falsely trigger on questions like 'How do we generate the SOW?'. Consider stricter regex or a dedicated button-driven intent.",
+    "server.py file is now 1169 lines — exceeds 700-line guideline; consider splitting into routes/clients.py, routes/threads.py, routes/sow.py, services/pdf.py."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_sow_copilot.py (added 8 new tests covering threads + SOW versioning)"
+  ],
+  "success_rate": {
+    "backend": "90% (19/21 passed; 1 critical bug exposed, 1 pre-existing flaky)",
+    "frontend": "not tested (backend-only request)"
+  },
+  "seed_data_creation": "Created and DELETED 8 test threads via /api/clients/honda/threads during tests. Honda thread directory retains pre-existing thread (20260530-143448-dc366b.json) plus several threads created by chat tests (auto-titled from first message). The original recorded meeting and 3 seed meetings are untouched. Cleaned up spurious SOW_draft_v3.pdf and SOW_draft_v4.pdf that were created by the buggy versioning logic during test execution — directory restored to v5+v6 seed state.",
+  "retest_needed": true,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "After main agent fixes the SOW versioning bug (server.py L815-816), re-run `pytest /app/backend/tests/test_sow_copilot.py::test_generate_sow_creates_new_version_and_persists_in_thread -v` to confirm next version is v7+. Also run the full suite. The 8 new thread/SOW tests added in this iteration are the regression set. Note: Honda data persists between runs — thread tests are tolerant of pre-existing threads but the SOW versioning test reads current max version dynamically so it works regardless of starting state. The single flaky meeting-list test is pre-existing and unrelated to this iteration's changes.",
+  "rca of the issue": "ROOT CAUSE (SOW versioning): In generate_sow_internal, `version = f\"v{len(existing) + 1}\"` derives the next version from the COUNT of existing files, not the MAX numeric version. When seeded files start at v5 (count=2), the next computed version is v3 (count+1=3), which is wrong and can OVERWRITE earlier versions if they exist in a different state. REPRODUCTION: 1) ensure /app/data/clients/honda/sow contains only SOW_draft_v5.pdf and SOW_draft_v6.pdf; 2) POST /api/clients/honda/chat {'message':'Generate SOW'}; 3) observe new file is SOW_draft_v3.pdf instead of expected SOW_draft_v7.pdf. MITIGATION: compute max version via int parsing of filenames and add 1."
+}

@@ -1,0 +1,26 @@
+{
+  "id": "20260530-143810-52baaa",
+  "title": "What did we decide about pricing?",
+  "title_set": true,
+  "messages": [
+    {
+      "role": "user",
+      "text": "What did we decide about pricing?",
+      "ts": "2026-05-30T14:38:10.651717+00:00"
+    },
+    {
+      "role": "assistant",
+      "text": "Based on the meeting notes, pricing evolved through negotiations:\n\n1. **Initial pricing**: Started at **$40/unit** [Kickoff, 2026-01-05]\n2. **First revision**: Moved to **$36/unit** with a volume tier at 50k units [Design Review, 2026-01-19]\n3. **Final pricing**: Settled at **$34/unit** with the volume tier lowered to **40k units** after Laila pushed back slightly [Pricing Alignment, 2026-02-02]\n\nThe final pricing of $34/unit at 40k units was signed off by procurement and incorporated into SOW v2.",
+      "citations": [
+        {
+          "text": "Pricing confirmed at $36/unit",
+          "meeting": "Design Review",
+          "ts": "12:30"
+        }
+      ],
+      "ts": "2026-05-30T14:38:14.595210+00:00"
+    }
+  ],
+  "created_at": "2026-05-30T14:38:10.651483+00:00",
+  "updated_at": "2026-05-30T14:38:14.595219+00:00"
+}

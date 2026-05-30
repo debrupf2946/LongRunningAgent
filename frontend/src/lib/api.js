@@ -35,6 +35,11 @@ export const ClientsAPI = {
     api
       .post(`/clients/${name}/chat`, { message, session_id })
       .then((r) => r.data),
+  threads: (name) => api.get(`/clients/${name}/threads`).then((r) => r.data.threads),
+  thread: (name, id) => api.get(`/clients/${name}/threads/${id}`).then((r) => r.data),
+  createThread: (name, title) =>
+    api.post(`/clients/${name}/threads`, { title }).then((r) => r.data),
+  deleteThread: (name, id) => api.delete(`/clients/${name}/threads/${id}`).then((r) => r.data),
   sows: (name) => api.get(`/clients/${name}/sow`).then((r) => r.data.sows),
   generateSow: (name) => api.post(`/clients/${name}/sow/generate`).then((r) => r.data),
   sowDownloadUrl: (name, filename) =>

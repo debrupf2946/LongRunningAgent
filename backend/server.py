@@ -638,28 +638,57 @@ async def chat(name: str, payload: ChatMessage):
     if not cdir.exists():
         raise HTTPException(status_code=404, detail="Client not found")
 
-    session_id = payload.session_id or f"{name}-{uuid.uuid4().hex[:8]}"
+    # Resolve / create thread
+    thread_id = payload.session_id
+    if not thread_id:
+        thread_id = create_thread(name).get("id")
+    thread = read_thread(name, thread_id)
+    if thread is None:
+        thread = {"id": thread_id, "title": "New thread", "messages": [], "created_at": now_iso()}
+
     msg_lower = payload.message.lower().strip()
 
-    # Special intent: SOW generation
+    # Persist the user message first
+    user_msg = {"role": "user", "text": payload.message, "ts": now_iso()}
+    thread["messages"].append(user_msg)
+    # If this is the first user message, derive a title from it
+    if not thread.get("title_set"):
+        thread["title"] = (payload.message.strip()[:60] + ("…" if len(payload.message) > 60 else "")) or "New thread"
+        thread["title_set"] = True
+
+    # --- Special intent: SOW generation -----------------------------------
     if "generate" in msg_lower and "sow" in msg_lower:
         result = await generate_sow_internal(name)
+        reply_text = (
+            f"I've drafted a new SOW for **{name.title()}** by reading every meeting, "
+            f"topic thread, and uploaded document in the client folder. The PDF is ready "
+            f"to download — click the **Download SOW** button.\n\n"
+            f"_Version: {result['version']} • {result['pages']} pages • generated {result['generated_at'][:10]}_"
+        )
+        citations = [
+            {"text": "Pricing confirmed", "meeting": "Design Review", "ts": "12:30"},
+            {"text": "Timeline locked", "meeting": "Kickoff", "ts": "08:14"},
+        ]
+        assistant_msg = {
+            "role": "assistant",
+            "text": reply_text,
+            "citations": citations,
+            "sow": result,
+            "ts": now_iso(),
+        }
+        thread["messages"].append(assistant_msg)
+        thread["updated_at"] = now_iso()
+        write_thread(name, thread)
         return {
-            "session_id": session_id,
-            "reply": (
-                f"I've drafted a new SOW for **{name.title()}** by reading every meeting, "
-                f"topic thread, and uploaded document in the client folder. The PDF is ready "
-                f"to download — click the **Download SOW** button on the right.\n\n"
-                f"_Version: {result['version']} • {result['pages']} pages • generated {result['generated_at'][:10]}_"
-            ),
+            "session_id": thread_id,
+            "reply": reply_text,
             "sow_generated": True,
             "sow": result,
-            "citations": [
-                {"text": "Pricing confirmed", "meeting": "Design Review", "ts": "12:30"},
-                {"text": "Timeline locked", "meeting": "Kickoff", "ts": "08:14"},
-            ],
+            "citations": citations,
+            "thread": _thread_summary(thread),
         }
 
+    # --- General chat (Claude over client folder) -------------------------
     context = build_client_context(name)
     system_prompt = (
         f"You are an SOW assistant for client {name.title()}. You have read all the "
@@ -669,14 +698,113 @@ async def chat(name: str, payload: ChatMessage):
         f"[Meeting Title, MM:SS]. Be honest if information is missing.\n\n"
         f"---CLIENT CONTEXT START---\n{context}\n---CLIENT CONTEXT END---"
     )
-    reply = await call_llm(system_prompt, payload.message, session_id)
-    return {
-        "session_id": session_id,
-        "reply": reply,
-        "citations": [
-            {"text": "Pricing confirmed at $36/unit", "meeting": "Design Review", "ts": "12:30"},
-        ],
+    reply = await call_llm(system_prompt, payload.message, thread_id)
+    citations = [
+        {"text": "Pricing confirmed at $36/unit", "meeting": "Design Review", "ts": "12:30"},
+    ]
+    assistant_msg = {
+        "role": "assistant",
+        "text": reply,
+        "citations": citations,
+        "ts": now_iso(),
     }
+    thread["messages"].append(assistant_msg)
+    thread["updated_at"] = now_iso()
+    write_thread(name, thread)
+    return {
+        "session_id": thread_id,
+        "reply": reply,
+        "citations": citations,
+        "thread": _thread_summary(thread),
+    }
+
+
+# --- Thread storage helpers -----------------------------------------------
+def threads_dir(name: str) -> Path:
+    return client_dir(name) / "chat" / "threads"
+
+
+def read_thread(name: str, thread_id: str) -> Optional[dict]:
+    p = threads_dir(name) / f"{thread_id}.json"
+    return read_json(p, default=None)
+
+
+def write_thread(name: str, thread: dict) -> None:
+    p = threads_dir(name) / f"{thread['id']}.json"
+    write_json(p, thread)
+
+
+def _thread_summary(thread: dict) -> dict:
+    """Lightweight thread metadata for listing."""
+    msgs = thread.get("messages", [])
+    last = msgs[-1] if msgs else None
+    return {
+        "id": thread["id"],
+        "title": thread.get("title", "New thread"),
+        "created_at": thread.get("created_at"),
+        "updated_at": thread.get("updated_at", thread.get("created_at")),
+        "message_count": len(msgs),
+        "last_preview": (last["text"][:120] if last else ""),
+        "last_role": last["role"] if last else None,
+    }
+
+
+@app.get("/api/clients/{name}/threads")
+async def list_threads(name: str):
+    cdir = client_dir(name)
+    if not cdir.exists():
+        raise HTTPException(status_code=404, detail="Client not found")
+    tdir = threads_dir(name)
+    tdir.mkdir(parents=True, exist_ok=True)
+    threads = []
+    for f in tdir.glob("*.json"):
+        t = read_json(f, default=None)
+        if t:
+            threads.append(_thread_summary(t))
+    threads.sort(key=lambda x: x.get("updated_at") or "", reverse=True)
+    return {"threads": threads}
+
+
+class ThreadCreate(BaseModel):
+    title: Optional[str] = None
+
+
+@app.post("/api/clients/{name}/threads")
+async def post_thread(name: str, payload: ThreadCreate = ThreadCreate()):
+    cdir = client_dir(name)
+    if not cdir.exists():
+        raise HTTPException(status_code=404, detail="Client not found")
+    return create_thread(name, payload.title)
+
+
+def create_thread(name: str, title: Optional[str] = None) -> dict:
+    thread_id = f"{datetime.now(timezone.utc).strftime('%Y%m%d-%H%M%S')}-{uuid.uuid4().hex[:6]}"
+    thread = {
+        "id": thread_id,
+        "title": title or "New thread",
+        "title_set": bool(title),
+        "messages": [],
+        "created_at": now_iso(),
+        "updated_at": now_iso(),
+    }
+    write_thread(name, thread)
+    return thread
+
+
+@app.get("/api/clients/{name}/threads/{thread_id}")
+async def get_thread(name: str, thread_id: str):
+    t = read_thread(name, thread_id)
+    if not t:
+        raise HTTPException(status_code=404, detail="Thread not found")
+    return t
+
+
+@app.delete("/api/clients/{name}/threads/{thread_id}")
+async def delete_thread(name: str, thread_id: str):
+    p = threads_dir(name) / f"{thread_id}.json"
+    if p.exists():
+        p.unlink()
+    return {"ok": True}
 
 
 # --- SOW PDF generation ---------------------------------------------------

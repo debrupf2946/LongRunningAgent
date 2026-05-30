@@ -1,0 +1,38 @@
+{
+  "id": "20260530-143710-6e67f2",
+  "title": "Generate SOW",
+  "title_set": true,
+  "messages": [
+    {
+      "role": "user",
+      "text": "Generate SOW",
+      "ts": "2026-05-30T14:37:10.137437+00:00"
+    },
+    {
+      "role": "assistant",
+      "text": "I've drafted a new SOW for **Honda** by reading every meeting, topic thread, and uploaded document in the client folder. The PDF is ready to download \u2014 click the **Download SOW** button.\n\n_Version: v3 \u2022 5 pages \u2022 generated 2026-05-30_",
+      "citations": [
+        {
+          "text": "Pricing confirmed",
+          "meeting": "Design Review",
+          "ts": "12:30"
+        },
+        {
+          "text": "Timeline locked",
+          "meeting": "Kickoff",
+          "ts": "08:14"
+        }
+      ],
+      "sow": {
+        "version": "v3",
+        "filename": "SOW_draft_v3.pdf",
+        "pages": 5,
+        "generated_at": "2026-05-30T14:37:47.116402+00:00",
+        "download_url": "/api/clients/honda/sow/SOW_draft_v3.pdf"
+      },
+      "ts": "2026-05-30T14:37:47.116415+00:00"
+    }
+  ],
+  "created_at": "2026-05-30T14:37:10.137206+00:00",
+  "updated_at": "2026-05-30T14:37:47.116418+00:00"
+}

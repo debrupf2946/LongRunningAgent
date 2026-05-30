@@ -1,0 +1,43 @@
+{
+  "id": "20260530-143814-5ed847",
+  "title": "First question about scope",
+  "title_set": true,
+  "messages": [
+    {
+      "role": "user",
+      "text": "First question about scope",
+      "ts": "2026-05-30T14:38:14.697741+00:00"
+    },
+    {
+      "role": "assistant",
+      "text": "I'm ready to answer your question about scope for the Honda connected-vehicle dashboard initiative. What would you like to know?",
+      "citations": [
+        {
+          "text": "Pricing confirmed at $36/unit",
+          "meeting": "Design Review",
+          "ts": "12:30"
+        }
+      ],
+      "ts": "2026-05-30T14:38:17.330463+00:00"
+    },
+    {
+      "role": "user",
+      "text": "Follow up about deliverables",
+      "ts": "2026-05-30T14:38:17.385791+00:00"
+    },
+    {
+      "role": "assistant",
+      "text": "Based on the meeting notes, here are the key deliverables and their status:\n\n**Design Deliverables:**\n- Priya is sending Variant B Figma designs to Mira for stakeholder review [Design Review, 2026-01-19]\n- Final delivery format is still an **open question** \u2014 the team hasn't decided between Figma handoff vs. production-ready React Native [Kickoff, 2026-01-05]\n\n**Documentation:**\n- Alex is generating SOW v2 with final pricing ($34/unit) and expanded Phase 2 scope (hybrid + EV energy-flow viz) by Feb 5 [Pricing Alignment, 2026-02-02]\n- Kenji needs to provide EV trim HMI specifications by Feb 9 [Pricing Alignment, 2026-02-02]\n\n**Timeline:**\nThe project follows a **12-week, 4-phase structure** (Discovery \u2192 Design \u2192 Build \u2192 Launch) with co-launch locked for **September 10, 2026** [Kickoff, 2026-01-05; Pricing Alignment, 2026-02-02]. The final delivery format question should be resolved soon to keep the launch on track.",
+      "citations": [
+        {
+          "text": "Pricing confirmed at $36/unit",
+          "meeting": "Design Review",
+          "ts": "12:30"
+        }
+      ],
+      "ts": "2026-05-30T14:38:23.487372+00:00"
+    }
+  ],
+  "created_at": "2026-05-30T14:38:14.697489+00:00",
+  "updated_at": "2026-05-30T14:38:23.487381+00:00"
+}

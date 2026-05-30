@@ -1,6 +1,28 @@
 {
   "events": [
     {
+      "id": "cb397c79-7b7e-466c-967d-a05d6459b815",
+      "ts": "2026-05-30T14:38:51.706895+00:00",
+      "type": "sow_generated",
+      "title": "SOW v4 generated",
+      "summary": "New SOW draft created with 4 pages.",
+      "ref": {
+        "version": "v4",
+        "filename": "SOW_draft_v4.pdf"
+      }
+    },
+    {
+      "id": "3b789918-3ab2-4864-888a-f79fdd0660f5",
+      "ts": "2026-05-30T14:37:47.116142+00:00",
+      "type": "sow_generated",
+      "title": "SOW v3 generated",
+      "summary": "New SOW draft created with 5 pages.",
+      "ref": {
+        "version": "v3",
+        "filename": "SOW_draft_v3.pdf"
+      }
+    },
+    {
       "id": "e5d533de-827c-47f7-87b4-0e20914c3e07",
       "ts": "2026-05-30T13:44:19.339405+00:00",
       "type": "meeting_added",

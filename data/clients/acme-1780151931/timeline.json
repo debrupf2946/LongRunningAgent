@@ -1,0 +1,21 @@
+{
+  "events": [
+    {
+      "id": "7195e0ef-4925-4be3-b303-be74189f1fb9",
+      "ts": "2026-05-30T14:38:51.973493+00:00",
+      "type": "doc_added",
+      "title": "Document uploaded: test_brief.txt",
+      "summary": "Uploaded test_brief.txt \u2014 context document added to client workspace.",
+      "ref": {
+        "filename": "test_brief.txt"
+      }
+    },
+    {
+      "id": "e1eaf420-552f-4ae0-a75d-00c3097e82f2",
+      "ts": "2026-05-30T14:38:51.869852+00:00",
+      "type": "client_created",
+      "title": "Client workspace created",
+      "summary": "Initialised workspace for Acme-1780151931"
+    }
+  ]
+}

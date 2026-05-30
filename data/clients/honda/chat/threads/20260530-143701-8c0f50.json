@@ -1,0 +1,26 @@
+{
+  "id": "20260530-143701-8c0f50",
+  "title": "What did we decide about pricing?",
+  "title_set": true,
+  "messages": [
+    {
+      "role": "user",
+      "text": "What did we decide about pricing?",
+      "ts": "2026-05-30T14:37:01.086475+00:00"
+    },
+    {
+      "role": "assistant",
+      "text": "Based on the meeting history, pricing went through two revisions:\n\n1. **Initial change [Design Review, 2026-01-19]**: Moved from $40/unit to **$36/unit** with a volume tier kicking in above 50k units.\n\n2. **Final pricing [Pricing Alignment, 2026-02-02]**: After procurement pushback, you landed on **$34/unit** with the volume tier lowered to **40k units** (previously 50k).\n\nSo the current agreed pricing is **$34/unit with volume discounts starting at 40k units**.",
+      "citations": [
+        {
+          "text": "Pricing confirmed at $36/unit",
+          "meeting": "Design Review",
+          "ts": "12:30"
+        }
+      ],
+      "ts": "2026-05-30T14:37:10.085419+00:00"
+    }
+  ],
+  "created_at": "2026-05-30T14:37:01.086232+00:00",
+  "updated_at": "2026-05-30T14:37:10.085427+00:00"
+}

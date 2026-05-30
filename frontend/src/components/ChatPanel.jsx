@@ -1,13 +1,19 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState, useCallback } from "react";
 import {
   Send,
   Sparkles,
   FileDown,
   Loader2,
   MessageSquare,
+  Plus,
+  ChevronDown,
+  Trash2,
+  History,
+  FileText,
 } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import { ClientsAPI, API_BASE } from "../lib/api";
+import { formatRelative } from "../lib/utils";
 import { toast } from "sonner";
 
 const SUGGESTIONS = [
@@ -17,21 +23,54 @@ const SUGGESTIONS = [
   "What are the open questions?",
 ];
 
+const WELCOME_MSG = (clientName) => ({
+  role: "assistant",
+  text: `Hi — I'm your SOW assistant for **${clientName.toUpperCase()}**. I've read every meeting, transcript, and document in this workspace. Try _"Generate SOW"_, or ask anything about the engagement.`,
+  welcome: true,
+});
+
 export default function ChatPanel({ clientName, onSowGenerated }) {
-  const [messages, setMessages] = useState([
-    {
-      role: "assistant",
-      text: `Hi — I'm your SOW assistant for **${clientName.toUpperCase()}**. I've read every meeting, transcript, and document in this workspace. Try _"Generate SOW"_, or ask anything about the engagement.`,
-    },
-  ]);
+  const [threads, setThreads] = useState([]);
+  const [currentThreadId, setCurrentThreadId] = useState(null);
+  const [messages, setMessages] = useState([WELCOME_MSG(clientName)]);
   const [input, setInput] = useState("");
   const [sending, setSending] = useState(false);
-  const [sessionId, setSessionId] = useState(null);
   const [sows, setSows] = useState([]);
+  const [showThreads, setShowThreads] = useState(false);
+  const [showDrafts, setShowDrafts] = useState(false);
   const scrollRef = useRef(null);
 
+  // Load threads + SOWs on mount (and when client changes)
+  const reloadThreads = useCallback(async () => {
+    try {
+      const t = await ClientsAPI.threads(clientName);
+      setThreads(t);
+      return t;
+    } catch (e) {
+      return [];
+    }
+  }, [clientName]);
+
+  const reloadSows = useCallback(async () => {
+    try {
+      const s = await ClientsAPI.sows(clientName);
+      setSows(s);
+    } catch (e) {}
+  }, [clientName]);
+
   useEffect(() => {
-    ClientsAPI.sows(clientName).then(setSows).catch(() => {});
+    (async () => {
+      const t = await reloadThreads();
+      await reloadSows();
+      // If threads exist, auto-load the most recent
+      if (t.length > 0) {
+        await loadThread(t[0].id);
+      } else {
+        setCurrentThreadId(null);
+        setMessages([WELCOME_MSG(clientName)]);
+      }
+    })();
+    // eslint-disable-next-line
   }, [clientName]);
 
   useEffect(() => {
@@ -41,15 +80,64 @@ export default function ChatPanel({ clientName, onSowGenerated }) {
     });
   }, [messages, sending]);
 
+  const loadThread = async (threadId) => {
+    setShowThreads(false);
+    try {
+      const t = await ClientsAPI.thread(clientName, threadId);
+      setCurrentThreadId(t.id);
+      if (!t.messages || t.messages.length === 0) {
+        setMessages([WELCOME_MSG(clientName)]);
+      } else {
+        setMessages(t.messages);
+      }
+    } catch (e) {
+      toast.error("Couldn't load thread");
+    }
+  };
+
+  const newThread = async () => {
+    setShowThreads(false);
+    try {
+      const t = await ClientsAPI.createThread(clientName);
+      setCurrentThreadId(t.id);
+      setMessages([WELCOME_MSG(clientName)]);
+      await reloadThreads();
+    } catch (e) {
+      toast.error("Couldn't create thread");
+    }
+  };
+
+  const removeThread = async (id, e) => {
+    e?.stopPropagation();
+    try {
+      await ClientsAPI.deleteThread(clientName, id);
+      const remaining = threads.filter((t) => t.id !== id);
+      setThreads(remaining);
+      if (currentThreadId === id) {
+        if (remaining.length > 0) {
+          await loadThread(remaining[0].id);
+        } else {
+          setCurrentThreadId(null);
+          setMessages([WELCOME_MSG(clientName)]);
+        }
+      }
+    } catch (e) {
+      toast.error("Couldn't delete thread");
+    }
+  };
+
   const send = async (text) => {
     const msg = (text ?? input).trim();
     if (!msg || sending) return;
     setInput("");
-    setMessages((m) => [...m, { role: "user", text: msg }]);
+    setMessages((m) => [
+      ...m.filter((x) => !x.welcome),
+      { role: "user", text: msg },
+    ]);
     setSending(true);
     try {
-      const r = await ClientsAPI.chat(clientName, msg, sessionId);
-      setSessionId(r.session_id);
+      const r = await ClientsAPI.chat(clientName, msg, currentThreadId);
+      setCurrentThreadId(r.session_id);
       setMessages((m) => [
         ...m,
         {
@@ -60,11 +148,11 @@ export default function ChatPanel({ clientName, onSowGenerated }) {
         },
       ]);
       if (r.sow_generated && r.sow) {
-        const updated = await ClientsAPI.sows(clientName);
-        setSows(updated);
+        await reloadSows();
         toast.success(`SOW ${r.sow.version} ready`);
         onSowGenerated && onSowGenerated();
       }
+      await reloadThreads();
     } catch (e) {
       toast.error("Chat failed");
       setMessages((m) => [
@@ -77,28 +165,101 @@ export default function ChatPanel({ clientName, onSowGenerated }) {
   };
 
   const latestSow = sows[0];
+  const currentThread = threads.find((t) => t.id === currentThreadId);
 
   return (
     <aside
       className="w-[380px] xl:w-[420px] bg-surface border-l border-border flex flex-col h-full shadow-chat"
       data-testid="chat-panel"
     >
-      {/* Header */}
-      <div className="px-6 py-5 border-b border-border">
+      {/* Header: Thread switcher + new */}
+      <div className="px-5 py-4 border-b border-border relative">
         <div className="flex items-center gap-2 mb-1">
-          <MessageSquare className="w-4 h-4 text-accent" />
+          <MessageSquare className="w-3.5 h-3.5 text-accent" />
           <span className="text-[10px] uppercase tracking-widest text-text-tertiary font-semibold">
-            Agent
+            SOW Copilot
           </span>
         </div>
-        <div className="font-display text-lg tracking-tight text-text-primary">
-          SOW Copilot
+        <div className="flex items-center gap-2 mt-1">
+          <button
+            data-testid="thread-switcher"
+            onClick={() => setShowThreads((s) => !s)}
+            className="flex-1 min-w-0 flex items-center gap-2 text-left bg-surface-subtle hover:bg-border rounded-lg px-3 py-2 transition-colors"
+          >
+            <History className="w-3.5 h-3.5 text-text-tertiary shrink-0" />
+            <span className="text-sm text-text-primary font-medium truncate flex-1">
+              {currentThread?.title || "New thread"}
+            </span>
+            <ChevronDown
+              className={
+                "w-3.5 h-3.5 text-text-tertiary transition-transform " +
+                (showThreads ? "rotate-180" : "")
+              }
+            />
+          </button>
+          <button
+            data-testid="new-thread-btn"
+            onClick={newThread}
+            title="New thread"
+            className="w-9 h-9 grid place-items-center rounded-lg bg-text-primary hover:bg-black text-white transition-all"
+          >
+            <Plus className="w-4 h-4" />
+          </button>
         </div>
+
+        {showThreads && (
+          <div
+            data-testid="threads-dropdown"
+            className="absolute top-full left-5 right-5 mt-2 bg-surface border border-border rounded-xl shadow-hover overflow-hidden z-20 max-h-[320px] overflow-y-auto animate-fade-in"
+          >
+            {threads.length === 0 ? (
+              <div className="px-4 py-6 text-center text-xs text-text-tertiary">
+                No previous threads
+              </div>
+            ) : (
+              threads.map((t) => (
+                <button
+                  key={t.id}
+                  data-testid={`thread-${t.id}`}
+                  onClick={() => loadThread(t.id)}
+                  className={
+                    "w-full text-left px-4 py-3 border-b border-border last:border-0 hover:bg-surface-subtle transition-colors group " +
+                    (t.id === currentThreadId ? "bg-accent-subtle" : "")
+                  }
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0 flex-1">
+                      <div className="text-sm text-text-primary font-medium truncate">
+                        {t.title || "New thread"}
+                      </div>
+                      <div className="text-[11px] text-text-tertiary mt-0.5 flex items-center gap-2">
+                        <span className="font-mono tabular-nums">
+                          {formatRelative(t.updated_at)}
+                        </span>
+                        <span>·</span>
+                        <span>
+                          {t.message_count} msg{t.message_count === 1 ? "" : "s"}
+                        </span>
+                      </div>
+                    </div>
+                    <span
+                      data-testid={`delete-thread-${t.id}`}
+                      onClick={(e) => removeThread(t.id, e)}
+                      className="text-text-tertiary hover:text-status-recording opacity-0 group-hover:opacity-100 transition-opacity p-1"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </span>
+                  </div>
+                </button>
+              ))
+            )}
+          </div>
+        )}
       </div>
 
-      {/* SOW pill */}
+      {/* Drafts pill (latest + collapsible older versions) */}
       {latestSow && (
-        <div className="px-6 pt-4">
+        <div className="px-5 pt-4">
           <a
             href={`${API_BASE}/clients/${clientName}/sow/${latestSow.filename}`}
             target="_blank"
@@ -107,7 +268,7 @@ export default function ChatPanel({ clientName, onSowGenerated }) {
             className="block w-full bg-accent hover:bg-accent-hover text-white rounded-xl px-4 py-3 transition-all hover:shadow-hover"
           >
             <div className="flex items-center gap-3">
-              <FileDown className="w-5 h-5" />
+              <FileDown className="w-5 h-5 shrink-0" />
               <div className="flex-1 min-w-0">
                 <div className="text-[10px] uppercase tracking-widest font-semibold opacity-80">
                   Latest draft
@@ -118,6 +279,48 @@ export default function ChatPanel({ clientName, onSowGenerated }) {
               </div>
             </div>
           </a>
+          {sows.length > 1 && (
+            <button
+              data-testid="toggle-drafts"
+              onClick={() => setShowDrafts((s) => !s)}
+              className="mt-2 w-full flex items-center justify-between text-[11px] text-text-secondary hover:text-text-primary px-1 py-1 transition-colors"
+            >
+              <span>
+                {showDrafts ? "Hide" : "Show"} {sows.length - 1} older draft
+                {sows.length - 1 === 1 ? "" : "s"}
+              </span>
+              <ChevronDown
+                className={
+                  "w-3.5 h-3.5 transition-transform " + (showDrafts ? "rotate-180" : "")
+                }
+              />
+            </button>
+          )}
+          {showDrafts && sows.length > 1 && (
+            <div className="mt-1 space-y-1 animate-fade-in">
+              {sows.slice(1).map((s) => (
+                <a
+                  key={s.filename}
+                  href={`${API_BASE}/clients/${clientName}/sow/${s.filename}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  data-testid={`download-sow-${s.version}`}
+                  className="flex items-center gap-3 px-3 py-2 rounded-lg bg-surface-subtle hover:bg-border transition-colors"
+                >
+                  <FileText className="w-3.5 h-3.5 text-text-tertiary shrink-0" />
+                  <div className="flex-1 min-w-0">
+                    <div className="text-xs text-text-primary font-medium">
+                      SOW {s.version}
+                    </div>
+                    <div className="text-[10px] text-text-tertiary font-mono tabular-nums">
+                      {formatRelative(s.generated_at)} · {(s.size / 1024).toFixed(0)} KB
+                    </div>
+                  </div>
+                  <FileDown className="w-3.5 h-3.5 text-text-tertiary" />
+                </a>
+              ))}
+            </div>
+          )}
         </div>
       )}
 
@@ -134,8 +337,8 @@ export default function ChatPanel({ clientName, onSowGenerated }) {
         )}
       </div>
 
-      {/* Suggestions */}
-      {messages.length <= 1 && (
+      {/* Suggestions (only on welcome screen) */}
+      {messages.length === 1 && messages[0].welcome && (
         <div className="px-5 pb-3 flex flex-wrap gap-2">
           {SUGGESTIONS.map((s) => (
             <button

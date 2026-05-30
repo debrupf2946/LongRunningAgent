@@ -1,0 +1,26 @@
+{
+  "id": "20260530-143806-b8b54d",
+  "title": "Summarise the timeline so far",
+  "title_set": true,
+  "messages": [
+    {
+      "role": "user",
+      "text": "Summarise the timeline so far",
+      "ts": "2026-05-30T14:38:06.521161+00:00"
+    },
+    {
+      "role": "assistant",
+      "text": "Based on the meeting history, here's the timeline:\n\nThe project kicked off on **January 5, 2026** as a **12-week engagement** with four phases: Discovery \u2192 Design \u2192 Build \u2192 Launch [Kickoff, 00:00]. The team conducted a design review on **January 19, 2026**, reviewing initial cluster and center-stack designs [Design Review, 00:00]. Pricing and scope were finalized on **February 2, 2026**, with the co-launch marketing date locked for **September 10, 2026** [Pricing Alignment, 00:00]. A demo presentation occurred on **May 30, 2026**, though this appeared to be a practice run rather than a formal project milestone [HondaDemo, 00:00].",
+      "citations": [
+        {
+          "text": "Pricing confirmed at $36/unit",
+          "meeting": "Design Review",
+          "ts": "12:30"
+        }
+      ],
+      "ts": "2026-05-30T14:38:10.547715+00:00"
+    }
+  ],
+  "created_at": "2026-05-30T14:38:06.520927+00:00",
+  "updated_at": "2026-05-30T14:38:10.547724+00:00"
+}

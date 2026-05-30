@@ -1,0 +1,60 @@
+{
+  "id": "20260530-143448-dc366b",
+  "title": "What did we decide about pricing?",
+  "title_set": true,
+  "messages": [
+    {
+      "role": "user",
+      "text": "What did we decide about pricing?",
+      "ts": "2026-05-30T14:34:48.757227+00:00"
+    },
+    {
+      "role": "assistant",
+      "text": "Based on the meeting notes, pricing evolved across multiple discussions:\n\n1. **Initial proposal**: $40/unit [Design Review, 2026-01-19]\n2. **First revision**: $36/unit with volume tier at 50k units [Design Review, 2026-01-19]\n3. **Final pricing**: **$34/unit with volume tier at 40k units** [Pricing Alignment, 2026-02-02]\n\nThe final pricing was agreed after procurement pushed back slightly, and this was locked in the February 2nd meeting. Alex was tasked with regenerating the SOW to reflect these final terms.",
+      "citations": [
+        {
+          "text": "Pricing confirmed at $36/unit",
+          "meeting": "Design Review",
+          "ts": "12:30"
+        }
+      ],
+      "ts": "2026-05-30T14:34:55.200296+00:00"
+    },
+    {
+      "role": "user",
+      "text": "And what about timeline?",
+      "ts": "2026-05-30T14:34:55.381067+00:00"
+    },
+    {
+      "role": "assistant",
+      "text": "Based on the meeting notes, the timeline is set at **12 weeks across four phases: Discovery \u2192 Design \u2192 Build \u2192 Launch** [Kickoff, 2026-01-05]. The **co-launch marketing date is locked for September 10, 2026** [Pricing Alignment, 2026-02-02]. The team also established **bi-weekly steering committee reviews** with Mira and Kenji throughout the engagement [Kickoff, 2026-01-05].",
+      "citations": [
+        {
+          "text": "Pricing confirmed at $36/unit",
+          "meeting": "Design Review",
+          "ts": "12:30"
+        }
+      ],
+      "ts": "2026-05-30T14:34:58.955862+00:00"
+    },
+    {
+      "role": "user",
+      "text": "What are the open questions?",
+      "ts": "2026-05-30T14:35:19.263182+00:00"
+    },
+    {
+      "role": "assistant",
+      "text": "Based on the meeting notes, there is only **one open question** currently outstanding:\n\n- **Final delivery format for handoff** \u2014 Whether to deliver in Figma vs production-ready React Native [Kickoff, 00:00]\n\nAll other open questions from previous meetings have been resolved:\n- The volume tier question was settled at 40k units [Pricing Alignment, 2026-02-02]\n- The co-launch marketing date was locked for September 10, 2026 [Pricing Alignment, 2026-02-02]",
+      "citations": [
+        {
+          "text": "Pricing confirmed at $36/unit",
+          "meeting": "Design Review",
+          "ts": "12:30"
+        }
+      ],
+      "ts": "2026-05-30T14:35:25.937573+00:00"
+    }
+  ],
+  "created_at": "2026-05-30T14:34:48.756980+00:00",
+  "updated_at": "2026-05-30T14:35:25.937582+00:00"
+}
