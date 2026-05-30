@@ -1,0 +1,121 @@
+{
+  "theme": "light",
+  "archetype": "Soft Utility + Apple Minimalist",
+  "colors": {
+    "background": "#F9F9F8",
+    "surface": "#FFFFFF",
+    "surface_subtle": "#F4F4F3",
+    "border": "#EBEBEA",
+    "border_focus": "#D4D4D3",
+    "text_primary": "#1A1A1A",
+    "text_secondary": "#737373",
+    "text_tertiary": "#A3A3A3",
+    "accent_primary": "#BF5745",
+    "accent_hover": "#A64A39",
+    "accent_subtle": "#F7EBE8",
+    "status_recording": "#E34234",
+    "status_processing": "#E59434",
+    "status_success": "#327A59"
+  },
+  "typography": {
+    "heading_font": "Cabinet Grotesk",
+    "body_font": "Inter",
+    "editorial_font": "Cormorant Garamond",
+    "mono_font": "JetBrains Mono",
+    "hierarchy": {
+      "h1": "text-4xl lg:text-5xl tracking-tight leading-none font-sans font-medium text-text_primary",
+      "h2": "text-2xl lg:text-3xl tracking-tight leading-snug font-sans font-medium text-text_primary",
+      "h3": "text-lg font-medium tracking-tight text-text_primary font-sans",
+      "sow_title": "text-3xl lg:text-4xl font-serif text-text_primary leading-tight",
+      "body": "text-sm text-text_secondary leading-relaxed font-sans",
+      "overline": "text-xs font-semibold tracking-[0.2em] uppercase text-text_tertiary font-sans",
+      "mono_timestamp": "text-xs font-mono text-text_secondary tabular-nums"
+    }
+  },
+  "spacing_and_layout": {
+    "global_padding": "p-8",
+    "container_max_width": "max-w-[1440px]",
+    "card_padding": "p-6",
+    "gap_standard": "gap-6",
+    "gap_large": "gap-12"
+  },
+  "components": {
+    "workspace_layout": {
+      "description": "Split workspace pattern. Left: Sidebar (240px). Center: Main feed/details. Right: Chat/Context Panel (320px).",
+      "classes": "flex h-screen bg-background overflow-hidden"
+    },
+    "timeline": {
+      "description": "Centerpiece of the app. A vertical chronological rail with beautiful card events. Instead of heavy borders, use generous spacing and a subtle left border to indicate the thread.",
+      "classes": "relative border-l border-border ml-4 pl-8 space-y-12"
+    },
+    "meeting_detail": {
+      "description": "Inner timeline scrubber, horizontal bento grid for keyframes, structured checklist for MoM.",
+      "classes": "grid grid-cols-1 md:grid-cols-12 gap-8"
+    },
+    "chat_panel": {
+      "description": "Premium Linear/Superhuman vibe. Fixed to the right side, streaming responses, progressive disclosure for citations.",
+      "classes": "w-[320px] lg:w-[380px] bg-surface border-l border-border flex flex-col h-full shadow-[-4px_0_24px_rgba(0,0,0,0.02)]"
+    },
+    "status_badges": {
+      "description": "Live status indicators that feel alive. Use a pulsing dot next to text.",
+      "classes_recording": "inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-50 text-status_recording text-xs font-medium border border-red-100",
+      "classes_processing": "inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-50 text-status_processing text-xs font-medium border border-orange-100"
+    }
+  },
+  "surfaces_and_shadows": {
+    "cards": "bg-surface border border-border shadow-[0_4px_24px_rgba(0,0,0,0.02)] rounded-2xl",
+    "glass_header": "backdrop-blur-xl bg-surface/70 border-b border-border sticky top-0 z-50",
+    "chat_bubble_user": "bg-surface_subtle border border-border text-text_primary rounded-2xl rounded-tr-sm px-4 py-3 text-sm",
+    "chat_bubble_ai": "bg-transparent text-text_primary rounded-2xl px-4 py-3 text-sm"
+  },
+  "motion_and_interactions": {
+    "hover_lift": "transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_8px_32px_rgba(0,0,0,0.04)] hover:border-border_focus",
+    "pulse_recording": "animate-pulse bg-status_recording",
+    "list_stagger": "transition-all duration-500 ease-out"
+  },
+  "icons_library": "lucide-react",
+  "image_urls": {
+    "client_logos": [
+      {
+        "url": "https://images.unsplash.com/photo-1742997742821-3b9c571b6571?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1MTN8MHwxfHNlYXJjaHwyfHxob25kYSUyMGxvZ298ZW58MHx8fHwxNzgwMTQzOTc0fDA&ixlib=rb-4.1.0&q=85",
+        "description": "Honda client logo for workspace header",
+        "category": "client_logo"
+      }
+    ],
+    "presentation_keyframes": [
+      {
+        "url": "https://images.unsplash.com/photo-1748006708587-4b252a6e17fd?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA8Mzl8MHwxfHNlYXJjaHwyfHxjb3Jwb3JhdGUlMjBwcmVzZW50YXRpb24lMjBzbGlkZSUyMGRlc2lnbnxlbnwwfHx8fDE3ODAxNDM5NzR8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Slide keyframe showing design elements",
+        "category": "slide_keyframe"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1692255359792-bc8bf9985925?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA8Mzl8MHwxfHNlYXJjaHwxfHxjb3Jwb3JhdGUlMjBwcmVzZW50YXRpb24lMjBzbGlkZSUyMGRlc2lnbnxlbnwwfHx8fDE3ODAxNDM5NzR8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Slide keyframe showing papers on table",
+        "category": "slide_keyframe"
+      }
+    ],
+    "user_avatars": [
+      {
+        "url": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2MDV8MHwxfHNlYXJjaHwzfHxwcm9mZXNzaW9uYWwlMjBidXNpbmVzcyUyMHBvcnRyYWl0fGVufDB8fHx8MTc4MDE0Mzk3M3ww&ixlib=rb-4.1.0&q=85",
+        "description": "Avatar for meeting participant / user",
+        "category": "avatar"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1560250097-0b93528c311a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2MDV8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjBidXNpbmVzcyUyMHBvcnRyYWl0fGVufDB8fHx8MTc4MDE0Mzk3M3ww&ixlib=rb-4.1.0&q=85",
+        "description": "Avatar for client stakeholder",
+        "category": "avatar"
+      }
+    ]
+  },
+  "instructions_to_main_agent": [
+    "Use Lucide-React for all icons, representing statuses (e.g., Play, FileText, CheckCircle).",
+    "Strictly follow the Light Theme palette. DO NOT introduce random blue or purple gradients. The AI feel should be derived from the sleekness and layout, not glowing neon colors.",
+    "The Timeline is the core layout. Ensure items have clear structural connection (e.g., a vertical line 'border-l border-border') with circular icon badges placed absolutely over the line.",
+    "Implement the Chat Panel on the right side of the main workspace as a persistent, fixed-width sidebar, keeping the aesthetic similar to Superhuman or Linear. Use progressive disclosure.",
+    "Apply 'data-testid' to all actionable components (buttons, links, chat inputs, timeline events) in kebab-case format reflecting their role (e.g., 'data-testid=\"download-sow-btn\"').",
+    "For the Meeting Details, use an inner horizontal scrolling or bento grid section for 'Slide Keyframes' using the provided presentation images.",
+    "Citations in the chat must link visibly to a timestamp. Use 'font-mono tabular-nums' for timestamps to maintain alignment.",
+    "Do not use generic Shadcn cards without modifying them; apply the 'surfaces_and_shadows.cards' specs for that refined Apple-like 2026 feel.",
+    "Ensure 'Send Bot Flow' utilizes the 'status_badges' classes for live updating."
+  ]
+}
