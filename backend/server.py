@@ -246,6 +246,18 @@ async def list_meetings(name: str):
     return {"meetings": meetings}
 
 
+@app.get("/api/clients/{name}/meetings/{meeting_id}/keyframes/{filename}")
+async def get_keyframe(name: str, meeting_id: str, filename: str):
+    """Serve a keyframe image extracted by ffmpeg."""
+    # Prevent path traversal
+    if "/" in filename or ".." in filename:
+        raise HTTPException(status_code=400, detail="Invalid filename")
+    path = meeting_dir(name, meeting_id) / "keyframes" / filename
+    if not path.exists():
+        raise HTTPException(status_code=404, detail="Keyframe not found")
+    return FileResponse(path, media_type="image/jpeg")
+
+
 @app.get("/api/clients/{name}/meetings/{meeting_id}")
 async def get_meeting(name: str, meeting_id: str):
     m = meeting_dir(name, meeting_id)

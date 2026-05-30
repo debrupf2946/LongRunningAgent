@@ -1,33 +1,13 @@
 {
   "events": [
     {
-      "id": "bedaf7dd-0780-4633-b99d-2c7de0e5ec83",
-      "ts": "2026-05-30T13:36:33.619288+00:00",
+      "id": "e5d533de-827c-47f7-87b4-0e20914c3e07",
+      "ts": "2026-05-30T13:44:19.339405+00:00",
       "type": "meeting_added",
-      "title": "Live Demo Recording",
-      "summary": "This brief working session focused on a technical process involving credibility assessment and visual mapping. The speaker described a system that identifies the most credible and recent items, forwards them to visual maps, establishes connections between elements, and generates short summaries. A simple title slide for Debrup Paul was displayed during the session.",
+      "title": "HondaDemo",
+      "summary": "This was a demo presentation about Honda Motors covering the company's product portfolio and future direction. The presenter walked through Honda's automobile and motor products, various product segments, and touched on Honda's electric future. The session appeared to be a demonstration or practice run rather than a formal decision-making meeting.",
       "ref": {
-        "meeting_id": "2026-05-30__133321"
-      }
-    },
-    {
-      "id": "edeae644-966c-4eec-94f3-f3c88bc6eea7",
-      "ts": "2026-05-30T13:12:38.351706+00:00",
-      "type": "meeting_added",
-      "title": "Meeting 2026-05-30",
-      "summary": "3-line summary, 3 decisions, 3 action items captured.",
-      "ref": {
-        "meeting_id": "2026-05-30__131213"
-      }
-    },
-    {
-      "id": "89338ab9-8b56-481f-b6ee-cf101ceaec1b",
-      "ts": "2026-05-30T13:09:06.481237+00:00",
-      "type": "meeting_added",
-      "title": "Meeting 2026-05-30",
-      "summary": "3-line summary, 3 decisions, 3 action items captured.",
-      "ref": {
-        "meeting_id": "2026-05-30__130841"
+        "meeting_id": "2026-05-30__134229"
       }
     },
     {
@@ -42,16 +22,6 @@
       }
     },
     {
-      "id": "e7250e6d-f638-45c6-8260-197314d2a5a2",
-      "ts": "2026-05-30T13:04:35.005312+00:00",
-      "type": "meeting_added",
-      "title": "Meeting 2026-05-30",
-      "summary": "3-line summary, 3 decisions, 3 action items captured.",
-      "ref": {
-        "meeting_id": "2026-05-30__130409"
-      }
-    },
-    {
       "id": "8d17778c-c64b-41f8-810e-cc72c0bbeae2",
       "ts": "2026-05-30T13:03:44.212298+00:00",
       "type": "sow_generated",
@@ -60,16 +30,6 @@
       "ref": {
         "version": "v5",
         "filename": "SOW_draft_v5.pdf"
-      }
-    },
-    {
-      "id": "62594540-1cb4-4b08-ac4c-11ebd08d3da2",
-      "ts": "2026-05-30T13:01:31.348032+00:00",
-      "type": "meeting_added",
-      "title": "Live Recall.ai Test",
-      "summary": "3-line summary, 3 decisions, 3 action items captured.",
-      "ref": {
-        "meeting_id": "2026-05-30__130105"
       }
     },
     {

@@ -1,0 +1,53 @@
+{
+  "events": [
+    {
+      "t_start": 0,
+      "t_end": 10,
+      "topic": "Introduction",
+      "kind": "discussion",
+      "text": "Presenter opened the demo session about Honda Motors"
+    },
+    {
+      "t_start": 10,
+      "t_end": 13,
+      "topic": "Honda Launch",
+      "kind": "slide_change",
+      "text": "Displayed Honda Motor Introduction Slide with company branding and 2024 pricing"
+    },
+    {
+      "t_start": 13,
+      "t_end": 20,
+      "topic": "Automobile Performance",
+      "kind": "discussion",
+      "text": "Presenter discussed how Honda automobiles have performed"
+    },
+    {
+      "t_start": 20,
+      "t_end": 25,
+      "topic": "Company Overview",
+      "kind": "slide_change",
+      "text": "Showed Honda at a Glance slide covering global ranking, production volume, and five product segments"
+    },
+    {
+      "t_start": 25,
+      "t_end": 30,
+      "topic": "Motor Products",
+      "kind": "discussion",
+      "text": "Presenter reviewed motor products Honda has built"
+    },
+    {
+      "t_start": 30,
+      "t_end": 40,
+      "topic": "Motorcycles & Power Products",
+      "kind": "slide_change",
+      "text": "Displayed motorcycles and power products with specifications and price ranges"
+    },
+    {
+      "t_start": 40,
+      "t_end": 44,
+      "topic": "Electric Future & Takeaways",
+      "kind": "discussion",
+      "text": "Presenter mentioned Honda's electric future and key takeaways from the presentation"
+    }
+  ]
+}

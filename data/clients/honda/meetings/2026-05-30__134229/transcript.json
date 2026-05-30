@@ -1,0 +1,29 @@
+{
+  "segments": [
+    {
+      "start": 0,
+      "end": 13.599999,
+      "speaker": "Speaker",
+      "text": "Hello, today I want to talk about Honda Motors. I have been working for this demo. So this"
+    },
+    {
+      "start": 13.599999,
+      "end": 25.08,
+      "speaker": "Speaker",
+      "text": "is the launch Honda. These are the automobiles, how they have performed. These are the motor"
+    },
+    {
+      "start": 25.08,
+      "end": 30.119999,
+      "speaker": "Speaker",
+      "text": "products that they have built so i think honda electric future and key takeaways"
+    },
+    {
+      "start": 44.44,
+      "end": 45.239998,
+      "speaker": "Speaker",
+      "text": "so basically"
+    }
+  ],
+  "language": "English"
+}

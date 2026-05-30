@@ -1,0 +1,28 @@
+{
+  "slides": [
+    {
+      "frame": "frame_0001.jpg",
+      "t": 10,
+      "title": "Honda Motor Introduction Slide",
+      "description": "Title slide introducing Honda Motor's products and pricing for 2024, featuring company branding and tagline 'The Power of Dreams'."
+    },
+    {
+      "frame": "frame_0002.jpg",
+      "t": 20,
+      "title": "Honda at a Glance",
+      "description": "Overview showing Honda's global ranking, production volume, manufacturing presence, revenue, and five product segments including automobiles, motorcycles, power equipment, aircraft, and robotics."
+    },
+    {
+      "frame": "frame_0003.jpg",
+      "t": 30,
+      "title": "Motorcycles & Power Products",
+      "description": "Overview of Honda motorcycle models and power products with specifications, types, engines, and price ranges displayed in tables."
+    },
+    {
+      "frame": "frame_0005.jpg",
+      "t": 40,
+      "title": "Screen Share Demo",
+      "description": "Presentation showing screen sharing capability with scenic mountain river backdrop, weather widget, and video call interface visible."
+    }
+  ]
+}

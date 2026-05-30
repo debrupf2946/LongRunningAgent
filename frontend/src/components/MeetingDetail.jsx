@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from "react";
 import ReactMarkdown from "react-markdown";
-import { ClientsAPI } from "../lib/api";
+import { ClientsAPI, API_BASE } from "../lib/api";
 import { formatDate, formatClock } from "../lib/utils";
 import { ArrowLeft, Clock, Users, ListChecks, Image as ImageIcon } from "lucide-react";
 import { StatusBadge } from "./MeetingsList";
 
-const KEYFRAME_IMAGES = [
+const FALLBACK_KEYFRAME_IMAGES = [
   "https://images.unsplash.com/photo-1748006708587-4b252a6e17fd?crop=entropy&cs=srgb&fm=jpg&w=600&q=80",
   "https://images.unsplash.com/photo-1692255359792-bc8bf9985925?crop=entropy&cs=srgb&fm=jpg&w=600&q=80",
   "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?crop=entropy&cs=srgb&fm=jpg&w=600&q=80",
@@ -94,15 +94,20 @@ export default function MeetingDetail({ clientName, meetingId, onBack }) {
             <section className="mb-8">
               <SectionLabel icon={ImageIcon} text="Slide Keyframes" />
               <div className="mt-4 grid grid-cols-2 md:grid-cols-3 gap-4">
-                {slides.slides.map((s, i) => (
+                {slides.slides.map((s, i) => {
+                  const realUrl = `${API_BASE}/clients/${clientName}/meetings/${meetingId}/keyframes/${s.frame}`;
+                  return (
                   <div
                     key={s.frame}
                     className="bg-surface border border-border rounded-xl overflow-hidden shadow-card hover:shadow-hover transition-all duration-300"
                   >
-                    <div
-                      className="h-32 bg-cover bg-center"
-                      style={{
-                        backgroundImage: `url(${KEYFRAME_IMAGES[i % KEYFRAME_IMAGES.length]})`,
+                    <img
+                      src={realUrl}
+                      alt={s.title}
+                      className="h-32 w-full object-cover bg-surface-subtle"
+                      onError={(e) => {
+                        e.currentTarget.src =
+                          FALLBACK_KEYFRAME_IMAGES[i % FALLBACK_KEYFRAME_IMAGES.length];
                       }}
                     />
                     <div className="p-3">
@@ -119,7 +124,7 @@ export default function MeetingDetail({ clientName, meetingId, onBack }) {
                       </p>
                     </div>
                   </div>
-                ))}
+                );})}
               </div>
             </section>
           )}
