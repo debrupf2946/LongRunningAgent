@@ -1,6 +1,16 @@
 {
   "events": [
     {
+      "id": "bedaf7dd-0780-4633-b99d-2c7de0e5ec83",
+      "ts": "2026-05-30T13:36:33.619288+00:00",
+      "type": "meeting_added",
+      "title": "Live Demo Recording",
+      "summary": "This brief working session focused on a technical process involving credibility assessment and visual mapping. The speaker described a system that identifies the most credible and recent items, forwards them to visual maps, establishes connections between elements, and generates short summaries. A simple title slide for Debrup Paul was displayed during the session.",
+      "ref": {
+        "meeting_id": "2026-05-30__133321"
+      }
+    },
+    {
       "id": "edeae644-966c-4eec-94f3-f3c88bc6eea7",
       "ts": "2026-05-30T13:12:38.351706+00:00",
       "type": "meeting_added",

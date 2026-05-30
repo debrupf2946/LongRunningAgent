@@ -339,9 +339,13 @@ async def start_meeting(name: str, payload: MeetingStart):
 async def _watch_and_process(client_name: str, meeting_id: str, bot_id: str) -> None:
     """Poll Recall.ai bot status; when done, run the real pipeline.
 
-    Webhook handler also triggers process_meeting independently, so this
-    is a belt-and-suspenders for environments where the webhook URL isn't
-    reachable.
+    The full Recall lifecycle (for a successful recording) is:
+      joining_call → in_call_not_recording → in_call_recording →
+      call_ended → recording_done → done
+
+    'done' is the only definitive ready signal. 'fatal' is the only
+    immediate-error signal. 'call_ended' alone is NOT an error — recordings
+    finalize a few seconds after.
     """
     from recall import retrieve_bot
     from pipeline import process_meeting
@@ -356,30 +360,24 @@ async def _watch_and_process(client_name: str, meeting_id: str, bot_id: str) -> 
             await asyncio.sleep(10)
             continue
         status_changes = payload.get("status_changes") or []
-        code = (status_changes[-1] or {}).get("code") if status_changes else None
-        # Map Recall status → our stage labels
-        mapping = {
-            "joining_call": "joining",
-            "in_waiting_room": "joining",
-            "in_call_not_recording": "recording",
-            "in_call_recording": "recording",
-            "recording_done": "downloading",
-            "done": "downloading",
-        }
-        new_stage = mapping.get(code, last_stage)
-        if new_stage != last_stage:
-            meta = read_json(mdir / "meeting.json", default={}) or {}
-            meta["stage"] = new_stage
-            write_json(mdir / "meeting.json", meta)
-            last_stage = new_stage
-        if code == "done" or code == "recording_done":
-            # Recordings should be available now; run the pipeline.
+        # Collect set of codes seen so far so we can react regardless of last-only ordering
+        seen_codes = {sc.get("code") for sc in status_changes}
+        latest = status_changes[-1] if status_changes else {}
+        code = latest.get("code")
+
+        # Definitive ready signal
+        if "done" in seen_codes:
             await process_meeting(client_name, meeting_id)
             return
-        if code in ("call_ended", "fatal"):
-            last_change = status_changes[-1] if status_changes else {}
-            sub = last_change.get("sub_code") or last_change.get("message") or ""
-            human = _humanize_recall_error(code, sub)
+
+        # Definitive error signals (fatal beats everything; call_ended without
+        # subsequent done after ~90s is also treated as failure)
+        if "fatal" in seen_codes:
+            sub = next(
+                (sc.get("sub_code") for sc in status_changes if sc.get("code") == "fatal"),
+                "",
+            )
+            human = _humanize_recall_error("fatal", sub or "")
             meta = read_json(mdir / "meeting.json", default={}) or {}
             meta["stage"] = "error"
             meta["status"] = "error"
@@ -387,6 +385,23 @@ async def _watch_and_process(client_name: str, meeting_id: str, bot_id: str) -> 
             meta["recall_sub_code"] = sub
             write_json(mdir / "meeting.json", meta)
             return
+
+        # Stage label for UI
+        mapping = {
+            "joining_call": "joining",
+            "in_waiting_room": "joining",
+            "in_call_not_recording": "recording",
+            "in_call_recording": "recording",
+            "call_ended": "downloading",
+            "recording_done": "downloading",
+        }
+        new_stage = mapping.get(code, last_stage)
+        if new_stage != last_stage:
+            meta = read_json(mdir / "meeting.json", default={}) or {}
+            meta["stage"] = new_stage
+            write_json(mdir / "meeting.json", meta)
+            last_stage = new_stage
+
         await asyncio.sleep(10)
 
 
