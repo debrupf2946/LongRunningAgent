@@ -1,0 +1,32 @@
+{
+  "events": [
+    {
+      "t_start": 14,
+      "t_end": 38,
+      "topic": "Goals",
+      "kind": "discussion",
+      "text": "Reduce driver distraction; calmer surfaces."
+    },
+    {
+      "t_start": 162,
+      "t_end": 180,
+      "topic": "Design",
+      "kind": "slide_change",
+      "text": "Slide 2: Current Dashboard Audit"
+    },
+    {
+      "t_start": 240,
+      "t_end": 270,
+      "topic": "Scope",
+      "kind": "decision",
+      "text": "Energy-flow viz limited to hybrid trims."
+    },
+    {
+      "t_start": 494,
+      "t_end": 520,
+      "topic": "Timeline",
+      "kind": "decision",
+      "text": "12 weeks, four phases."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "slides": [
+    {
+      "frame": "frame_0001.jpg",
+      "t": 14,
+      "title": "Kickoff Agenda",
+      "description": "Agenda outlining goals, scope, timeline, next steps."
+    },
+    {
+      "frame": "frame_0002.jpg",
+      "t": 162,
+      "title": "Current Dashboard Audit",
+      "description": "Heatmap of attention-heavy regions on the existing dashboard."
+    },
+    {
+      "frame": "frame_0003.jpg",
+      "t": 240,
+      "title": "Phase Plan",
+      "description": "Four-phase plan \u2014 Discovery, Design, Build, Launch."
+    },
+    {
+      "frame": "frame_0004.jpg",
+      "t": 494,
+      "title": "Next Steps",
+      "description": "Action items and timeline."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root {
+  height: 100%;
+  background-color: #F9F9F8;
+  color: #1A1A1A;
+  font-family: "Inter", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* { box-sizing: border-box; }
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #E5E5E4; border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: #D4D4D3; }
+
+/* selection */
+::selection { background: #F7EBE8; color: #1A1A1A; }
+
+/* focus rings */
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 2px solid #BF5745;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Heading font when needed via .font-display */
+.font-display { font-family: "Cabinet Grotesk", "Inter", sans-serif; letter-spacing: -0.01em; }
+
+/* Grain overlay (subtle) */
+.grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  mix-blend-mode: multiply;
+}
+
+/* Markdown styles */
+.prose-sow h2 { font-size: 1rem; font-weight: 600; color: #BF5745; margin: 1.25rem 0 0.5rem; letter-spacing: -0.005em; }
+.prose-sow h3 { font-size: 0.9rem; font-weight: 600; color: #1A1A1A; margin: 1rem 0 0.4rem; }
+.prose-sow p  { font-size: 0.875rem; color: #1A1A1A; line-height: 1.7; margin-bottom: 0.6rem; }
+.prose-sow ul { margin-left: 1.2rem; margin-bottom: 0.6rem; }
+.prose-sow li { font-size: 0.875rem; color: #1A1A1A; line-height: 1.7; list-style: disc; margin-bottom: 0.25rem; }
+.prose-sow strong { color: #1A1A1A; font-weight: 600; }
+.prose-sow code { font-family: "JetBrains Mono", monospace; font-size: 0.8em; background: #F4F4F3; padding: 1px 5px; border-radius: 4px; }

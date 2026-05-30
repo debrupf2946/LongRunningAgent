@@ -1,0 +1,28 @@
+{
+  "segments": [
+    {
+      "start": 22.0,
+      "end": 60.0,
+      "speaker": "Laila Brooks",
+      "text": "Procurement signed off, but we'd love to push to thirty-four dollars at forty thousand volume."
+    },
+    {
+      "start": 60.0,
+      "end": 92.0,
+      "speaker": "Alex (PM)",
+      "text": "We can do that \u2014 final pricing thirty-four per unit, volume tier at forty thousand."
+    },
+    {
+      "start": 410.0,
+      "end": 450.0,
+      "speaker": "Mira Tanaka",
+      "text": "And let's add EV trim to the energy-flow viz scope. The launch lineup needs it."
+    },
+    {
+      "start": 1330.0,
+      "end": 1360.0,
+      "speaker": "Alex (PM)",
+      "text": "Co-launch locked for September tenth. I'll regen the SOW with these changes."
+    }
+  ]
+}

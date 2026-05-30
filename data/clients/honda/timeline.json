@@ -1,0 +1,106 @@
+{
+  "events": [
+    {
+      "id": "52646a14-2c53-4f0c-89b3-838d362ef66a",
+      "ts": "2026-05-30T12:46:13.307267+00:00",
+      "type": "meeting_added",
+      "title": "Meeting 2026-05-30",
+      "summary": "3-line summary, 3 decisions, 3 action items captured.",
+      "ref": {
+        "meeting_id": "2026-05-30__124548"
+      }
+    },
+    {
+      "id": "7ae72f67-e809-4461-b9e6-1e906d90d8bf",
+      "ts": "2026-05-30T12:45:48.052004+00:00",
+      "type": "sow_generated",
+      "title": "SOW v2 generated",
+      "summary": "New SOW draft created with 5 pages.",
+      "ref": {
+        "version": "v2",
+        "filename": "SOW_draft_v2.pdf"
+      }
+    },
+    {
+      "id": "f50359ba-d5b8-4b39-b900-44de56916f6d",
+      "ts": "2026-05-30T12:43:04.510483+00:00",
+      "type": "sow_generated",
+      "title": "SOW v1 generated",
+      "summary": "New SOW draft created with 5 pages.",
+      "ref": {
+        "version": "v1",
+        "filename": "SOW_draft_v1.pdf"
+      }
+    },
+    {
+      "id": "8f6bb049-b929-408a-a667-332bea678e0b",
+      "ts": "2026-02-02T15:00:00+00:00",
+      "type": "topic_update",
+      "title": "Pricing changed: $36/unit \u2192 $34/unit",
+      "summary": "Volume tier moved from 50k to 40k units (Pricing Alignment).",
+      "ref": {
+        "meeting_id": "2026-02-02__pricing-alignment",
+        "topic": "Pricing"
+      }
+    },
+    {
+      "id": "dbb087ba-6e72-46f8-b363-61a0275dc6e9",
+      "ts": "2026-02-02T14:30:00+00:00",
+      "type": "meeting_added",
+      "title": "Pricing Alignment + Phase 2 Scope",
+      "summary": "Final pricing locked; Phase 2 scope expanded to EV trim; co-launch Sept 10.",
+      "ref": {
+        "meeting_id": "2026-02-02__pricing-alignment"
+      }
+    },
+    {
+      "id": "0ef958a6-449e-4687-9372-e3502cbdae49",
+      "ts": "2026-01-19T16:00:00+00:00",
+      "type": "topic_update",
+      "title": "Pricing changed: $40/unit \u2192 $36/unit",
+      "summary": "Volume tier introduced at 50k units (Design Review).",
+      "ref": {
+        "meeting_id": "2026-01-19__design-review",
+        "topic": "Pricing"
+      }
+    },
+    {
+      "id": "c912fbcd-c25a-416f-9c5c-4f8bd783302e",
+      "ts": "2026-01-19T15:00:00+00:00",
+      "type": "meeting_added",
+      "title": "Design Review \u2014 Cluster + Center Stack",
+      "summary": "Variant B adopted; pricing renegotiated; high-glare QA added.",
+      "ref": {
+        "meeting_id": "2026-01-19__design-review"
+      }
+    },
+    {
+      "id": "5c297b80-4b3a-46b9-a931-0ba6454b62e3",
+      "ts": "2026-01-09T14:00:00+00:00",
+      "type": "doc_added",
+      "title": "Document uploaded: hmi_architecture_v2.pdf",
+      "summary": "Kenji shared current HMI architecture and SDK access notes.",
+      "ref": {
+        "filename": "hmi_architecture_v2.pdf"
+      }
+    },
+    {
+      "id": "29a56c7d-21db-4575-86d1-38e109f050d1",
+      "ts": "2026-01-05T15:00:00+00:00",
+      "type": "meeting_added",
+      "title": "Kickoff \u2014 Connected Dashboard Initiative",
+      "summary": "Goals + 12-week phase plan agreed; energy-flow viz scoped to hybrid.",
+      "ref": {
+        "meeting_id": "2026-01-05__kickoff"
+      }
+    },
+    {
+      "id": "839d9d77-b33b-41e3-96bc-0e4c15819a8f",
+      "ts": "2025-12-26T14:00:00+00:00",
+      "type": "client_created",
+      "title": "Workspace created",
+      "summary": "Honda workspace initialised.",
+      "ref": {}
+    }
+  ]
+}

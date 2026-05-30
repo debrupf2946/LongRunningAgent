@@ -1,0 +1,32 @@
+{
+  "events": [
+    {
+      "t_start": 18,
+      "t_end": 90,
+      "topic": "Design",
+      "kind": "discussion",
+      "text": "Reviewed Variant A vs Variant B for the cluster."
+    },
+    {
+      "t_start": 220,
+      "t_end": 260,
+      "topic": "Design",
+      "kind": "slide_change",
+      "text": "Slide 2: Variant B \u2014 calmer accent palette"
+    },
+    {
+      "t_start": 462,
+      "t_end": 530,
+      "topic": "Pricing",
+      "kind": "decision",
+      "text": "Pricing: $40/unit \u2192 $36/unit with 50k volume tier."
+    },
+    {
+      "t_start": 1100,
+      "t_end": 1140,
+      "topic": "QA",
+      "kind": "decision",
+      "text": "Add high-glare contrast testing to QA scope."
+    }
+  ]
+}

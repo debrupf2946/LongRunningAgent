@@ -1,0 +1,16 @@
+{
+  "id": "2026-01-05__kickoff",
+  "title": "Kickoff \u2014 Connected Dashboard Initiative",
+  "date": "2026-01-05T14:00:00+00:00",
+  "duration_min": 48,
+  "stage": "complete",
+  "status": "done",
+  "meeting_url": "https://meet.google.com/abc-defg-hij",
+  "bot_id": "bot_seed_001",
+  "participants": [
+    "Mira Tanaka",
+    "Kenji Sato",
+    "Alex Park (PM)",
+    "Sam Hwang (Lead Eng)"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "patagonia",
+  "display_name": "Patagonia",
+  "industry": "Retail / Sustainability",
+  "description": "Outdoor apparel brand \u2014 exploring a circular-economy resale platform.",
+  "brief": "Resale platform pilot. One kickoff session captured so far; second meeting scheduled.",
+  "logo_url": null,
+  "accent": "#327A59",
+  "contacts": [
+    "Erin Vasquez (Brand)",
+    "Marcus Hill (E-comm)"
+  ],
+  "created_at": "2026-01-08T11:00:00+00:00",
+  "updated_at": "2026-01-12T12:00:00+00:00"
+}

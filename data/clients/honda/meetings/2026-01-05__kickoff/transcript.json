@@ -1,0 +1,28 @@
+{
+  "segments": [
+    {
+      "start": 14.0,
+      "end": 22.0,
+      "speaker": "Alex (PM)",
+      "text": "Thanks everyone \u2014 let's set the goals for this engagement. Mira, want to lead off?"
+    },
+    {
+      "start": 22.5,
+      "end": 38.0,
+      "speaker": "Mira Tanaka",
+      "text": "Our north star is reducing driver distraction. The current dashboard is too busy. We need calmer surfaces, especially around energy and navigation."
+    },
+    {
+      "start": 240.0,
+      "end": 270.0,
+      "speaker": "Kenji Sato",
+      "text": "Energy-flow visualization is exciting \u2014 but let's scope it to hybrid trims only for now."
+    },
+    {
+      "start": 494.0,
+      "end": 520.0,
+      "speaker": "Alex (PM)",
+      "text": "Twelve weeks, four phases. We'll lock the SOW by next week."
+    }
+  ]
+}

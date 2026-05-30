@@ -1,0 +1,52 @@
+{
+  "topics": {
+    "Pricing": [
+      {
+        "ts": "2026-01-19T14:00:00+00:00",
+        "meeting_id": "2026-01-19__design-review",
+        "meeting_title": "Design Review",
+        "value": "$40/unit \u2192 $36/unit",
+        "note": "Volume tier at 50k units"
+      },
+      {
+        "ts": "2026-02-02T14:00:00+00:00",
+        "meeting_id": "2026-02-02__pricing-alignment",
+        "meeting_title": "Pricing Alignment",
+        "value": "$36/unit \u2192 $34/unit",
+        "note": "Volume tier moved to 40k units"
+      }
+    ],
+    "Scope": [
+      {
+        "ts": "2026-01-05T14:00:00+00:00",
+        "meeting_id": "2026-01-05__kickoff",
+        "meeting_title": "Kickoff",
+        "value": "Energy-flow viz: hybrid only",
+        "note": "Phase 2 scope"
+      },
+      {
+        "ts": "2026-02-02T14:00:00+00:00",
+        "meeting_id": "2026-02-02__pricing-alignment",
+        "meeting_title": "Pricing Alignment",
+        "value": "Energy-flow viz: hybrid + EV",
+        "note": "Expanded to include EV trim"
+      }
+    ],
+    "Timeline": [
+      {
+        "ts": "2026-01-05T14:00:00+00:00",
+        "meeting_id": "2026-01-05__kickoff",
+        "meeting_title": "Kickoff",
+        "value": "12-week engagement, 4 phases",
+        "note": "Discovery \u2192 Design \u2192 Build \u2192 Launch"
+      },
+      {
+        "ts": "2026-02-02T14:00:00+00:00",
+        "meeting_id": "2026-02-02__pricing-alignment",
+        "meeting_title": "Pricing Alignment",
+        "value": "Co-launch: Sept 10, 2026",
+        "note": "Locked"
+      }
+    ]
+  }
+}

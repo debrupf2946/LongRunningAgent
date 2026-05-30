@@ -1,0 +1,25 @@
+{
+  "events": [
+    {
+      "t_start": 22,
+      "t_end": 92,
+      "topic": "Pricing",
+      "kind": "decision",
+      "text": "Pricing finalized: $34/unit @ 40k volume tier."
+    },
+    {
+      "t_start": 410,
+      "t_end": 450,
+      "topic": "Scope",
+      "kind": "decision",
+      "text": "Phase 2 expanded to include EV trim energy-flow viz."
+    },
+    {
+      "t_start": 1330,
+      "t_end": 1360,
+      "topic": "Launch",
+      "kind": "decision",
+      "text": "Co-launch locked: September 10, 2026."
+    }
+  ]
+}

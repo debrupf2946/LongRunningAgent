@@ -1,0 +1,28 @@
+{
+  "slides": [
+    {
+      "frame": "frame_0001.jpg",
+      "t": 18,
+      "title": "Cluster \u2014 Variant A",
+      "description": "Initial cluster design with dual accent colors."
+    },
+    {
+      "frame": "frame_0002.jpg",
+      "t": 220,
+      "title": "Cluster \u2014 Variant B",
+      "description": "Calmer single-accent variant with reduced glyphs."
+    },
+    {
+      "frame": "frame_0003.jpg",
+      "t": 462,
+      "title": "Pricing Model",
+      "description": "$36/unit base with volume-tier discount activating at 50k units."
+    },
+    {
+      "frame": "frame_0004.jpg",
+      "t": 1100,
+      "title": "Accessibility",
+      "description": "High-glare scenarios \u2014 contrast targets across daylight conditions."
+    }
+  ]
+}

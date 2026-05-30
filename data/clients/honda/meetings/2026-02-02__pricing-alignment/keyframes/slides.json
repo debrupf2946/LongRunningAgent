@@ -1,0 +1,22 @@
+{
+  "slides": [
+    {
+      "frame": "frame_0001.jpg",
+      "t": 22,
+      "title": "Pricing \u2014 Final",
+      "description": "$34/unit with volume tier at 40k units."
+    },
+    {
+      "frame": "frame_0002.jpg",
+      "t": 410,
+      "title": "Phase 2 Scope",
+      "description": "Energy-flow viz extended to hybrid AND EV trims."
+    },
+    {
+      "frame": "frame_0003.jpg",
+      "t": 1330,
+      "title": "Launch Calendar",
+      "description": "Co-launch locked for September 10, 2026."
+    }
+  ]
+}
