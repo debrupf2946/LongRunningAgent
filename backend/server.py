@@ -287,6 +287,7 @@ async def start_meeting(name: str, payload: MeetingStart):
     bot_id: Optional[str] = None
     join_at: Optional[str] = None
     simulated = False
+    recall_error: Optional[str] = None
     try:
         from recall import create_bot
 
@@ -297,7 +298,16 @@ async def start_meeting(name: str, payload: MeetingStart):
         join_at = bot_payload.get("join_at")
         logger.info("Recall bot created: %s", bot_id)
     except Exception as e:
-        logger.warning("Recall.ai bot create failed (%s) — using simulated pipeline.", e)
+        # Try to surface the underlying Recall response body
+        body = ""
+        try:
+            body = getattr(e, "response", None).text  # httpx HTTPStatusError
+        except Exception:
+            body = ""
+        recall_error = f"{type(e).__name__}: {str(e)[:200]}" + (
+            f" | {body[:300]}" if body else ""
+        )
+        logger.warning("Recall.ai bot create failed (%s) — using simulated pipeline.", recall_error)
         bot_id = f"sim_{uuid.uuid4().hex[:10]}"
         simulated = True
 
@@ -314,6 +324,8 @@ async def start_meeting(name: str, payload: MeetingStart):
     }
     if join_at:
         meta["join_at"] = join_at
+    if recall_error:
+        meta["recall_error"] = recall_error
     write_json(mdir / "meeting.json", meta)
 
     if simulated:
@@ -365,13 +377,33 @@ async def _watch_and_process(client_name: str, meeting_id: str, bot_id: str) -> 
             await process_meeting(client_name, meeting_id)
             return
         if code in ("call_ended", "fatal"):
+            last_change = status_changes[-1] if status_changes else {}
+            sub = last_change.get("sub_code") or last_change.get("message") or ""
+            human = _humanize_recall_error(code, sub)
             meta = read_json(mdir / "meeting.json", default={}) or {}
             meta["stage"] = "error"
             meta["status"] = "error"
-            meta["error"] = f"Recall status: {code}"
+            meta["error"] = human
+            meta["recall_sub_code"] = sub
             write_json(mdir / "meeting.json", meta)
             return
         await asyncio.sleep(10)
+
+
+def _humanize_recall_error(code: str, sub_code: str) -> str:
+    sub_map = {
+        "meeting_requires_sign_in": "Google Meet requires sign-in. Enable 'Quick Access' or change the meeting to 'Anyone with the link can join' so the bot can enter.",
+        "meeting_link_invalid": "The meeting link looks invalid or expired. Double-check the URL.",
+        "meeting_not_found": "Recall.ai couldn't find this meeting. Make sure it has started.",
+        "meeting_password_required": "This meeting requires a password the bot doesn't have.",
+        "blocked_by_admin": "The Workspace admin policy blocked external participants.",
+        "bot_kicked_from_call": "The bot was removed from the meeting by a host.",
+        "call_ended_by_host": "The host ended the call before recording finished.",
+        "timeout_exceeded_waiting_room": "The bot waited in the lobby too long. Admit it next time.",
+    }
+    if sub_code in sub_map:
+        return sub_map[sub_code]
+    return f"Recall reported {code}" + (f" — {sub_code}" if sub_code else "")
 
 
 @app.get("/api/clients/{name}/meetings/{meeting_id}/status")
