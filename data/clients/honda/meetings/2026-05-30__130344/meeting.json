@@ -1,0 +1,13 @@
+{
+  "id": "2026-05-30__130344",
+  "title": "Meeting 2026-05-30",
+  "meeting_url": "https://meet.google.com/abc-test-xyz",
+  "bot_id": "817c3eb9-0074-42d3-bbcb-445c29f658c7",
+  "stage": "error",
+  "status": "error",
+  "date": "2026-05-30T13:03:44.912417+00:00",
+  "participants": [],
+  "simulated": false,
+  "join_at": "2026-05-30T13:03:44.790520Z",
+  "error": "Recall status: fatal"
+}

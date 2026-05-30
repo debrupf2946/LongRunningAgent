@@ -3,8 +3,8 @@
   "title": "Design Review \u2014 Cluster + Center Stack",
   "date": "2026-01-19T14:00:00+00:00",
   "duration_min": 54,
-  "stage": "complete",
-  "status": "done",
+  "stage": "error",
+  "status": "error",
   "meeting_url": "https://meet.google.com/xyz-klmn-opq",
   "bot_id": "bot_seed_002",
   "participants": [
@@ -12,5 +12,6 @@
     "Laila Brooks",
     "Alex Park (PM)",
     "Priya Shah (Design)"
-  ]
+  ],
+  "error": "No real bot_id; running in seed/simulation mode."
 }

@@ -33,7 +33,8 @@ export default function MeetingDetail({ clientName, meetingId, onBack }) {
     );
 
   const { meta, notes_markdown, transcript, slides, inner_timeline } = data;
-  const isProcessing = meta.status !== "done";
+  const isProcessing = meta.status !== "done" && meta.status !== "error";
+  const isError = meta.status === "error";
 
   return (
     <div className="animate-fade-in">
@@ -67,7 +68,16 @@ export default function MeetingDetail({ clientName, meetingId, onBack }) {
         )}
       </div>
 
-      {isProcessing ? (
+      {isError ? (
+        <div className="bg-surface border border-red-100 rounded-2xl p-7 shadow-card">
+          <div className="text-[10px] uppercase tracking-widest text-status-recording font-semibold mb-2">
+            Pipeline error
+          </div>
+          <p className="text-sm text-text-secondary leading-relaxed">
+            {meta.error || "The Recall.ai bot couldn't join this meeting. This is normal for test meeting URLs — try a real Google Meet link."}
+          </p>
+        </div>
+      ) : isProcessing ? (
         <ProcessingStages clientName={clientName} meetingId={meetingId} />
       ) : (
         <>

@@ -1,0 +1,22 @@
+{
+  "segments": [
+    {
+      "start": 12.4,
+      "end": 18.0,
+      "speaker": "Alex (PM)",
+      "text": "Let's start by confirming where we landed on pricing last meeting."
+    },
+    {
+      "start": 18.2,
+      "end": 26.0,
+      "speaker": "Mira (Client)",
+      "text": "We'd like to keep the per-unit pricing model \u2014 the volume tier works for us."
+    },
+    {
+      "start": 26.4,
+      "end": 34.0,
+      "speaker": "Alex (PM)",
+      "text": "Great. I'll reflect that in the SOW draft and we'll get sign-off by Tuesday."
+    }
+  ]
+}

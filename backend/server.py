@@ -271,7 +271,11 @@ async def get_meeting(name: str, meeting_id: str):
 
 @app.post("/api/clients/{name}/meetings/start")
 async def start_meeting(name: str, payload: MeetingStart):
-    """Simulate sending a Recall.ai bot (UI-first build, no actual call)."""
+    """Dispatch a real Recall.ai recording bot to the meeting URL.
+
+    Falls back to a simulated pipeline (writing demo data) if Recall.ai
+    creation fails, so demos remain resilient.
+    """
     cdir = client_dir(name)
     if not cdir.exists():
         raise HTTPException(status_code=404, detail="Client not found")
@@ -279,20 +283,95 @@ async def start_meeting(name: str, payload: MeetingStart):
     mdir = meeting_dir(name, meeting_id)
     mdir.mkdir(parents=True, exist_ok=True)
     title = payload.title or f"Meeting {meeting_id[:10]}"
+
+    bot_id: Optional[str] = None
+    join_at: Optional[str] = None
+    simulated = False
+    try:
+        from recall import create_bot
+
+        bot_payload = await create_bot(
+            payload.meeting_url, webhook_base_url=os.environ.get("WEBHOOK_BASE_URL")
+        )
+        bot_id = bot_payload.get("id")
+        join_at = bot_payload.get("join_at")
+        logger.info("Recall bot created: %s", bot_id)
+    except Exception as e:
+        logger.warning("Recall.ai bot create failed (%s) — using simulated pipeline.", e)
+        bot_id = f"sim_{uuid.uuid4().hex[:10]}"
+        simulated = True
+
     meta = {
         "id": meeting_id,
         "title": title,
         "meeting_url": payload.meeting_url,
-        "bot_id": f"bot_{uuid.uuid4().hex[:10]}",
+        "bot_id": bot_id,
         "stage": "joining",
         "status": "in_progress",
         "date": now_iso(),
         "participants": [],
+        "simulated": simulated,
     }
+    if join_at:
+        meta["join_at"] = join_at
     write_json(mdir / "meeting.json", meta)
-    # Kick off the simulated pipeline in the background
-    asyncio.create_task(simulate_pipeline(name, meeting_id))
+
+    if simulated:
+        asyncio.create_task(simulate_pipeline(name, meeting_id))
+    else:
+        # Real Recall flow: poll bot status until done, then process.
+        asyncio.create_task(_watch_and_process(name, meeting_id, bot_id))
     return meta
+
+
+async def _watch_and_process(client_name: str, meeting_id: str, bot_id: str) -> None:
+    """Poll Recall.ai bot status; when done, run the real pipeline.
+
+    Webhook handler also triggers process_meeting independently, so this
+    is a belt-and-suspenders for environments where the webhook URL isn't
+    reachable.
+    """
+    from recall import retrieve_bot
+    from pipeline import process_meeting
+
+    mdir = meeting_dir(client_name, meeting_id)
+    last_stage = "joining"
+    for _ in range(180):  # up to ~30 minutes (180 * 10s)
+        try:
+            payload = await retrieve_bot(bot_id)
+        except Exception as e:
+            logger.warning("retrieve_bot failed: %s", e)
+            await asyncio.sleep(10)
+            continue
+        status_changes = payload.get("status_changes") or []
+        code = (status_changes[-1] or {}).get("code") if status_changes else None
+        # Map Recall status → our stage labels
+        mapping = {
+            "joining_call": "joining",
+            "in_waiting_room": "joining",
+            "in_call_not_recording": "recording",
+            "in_call_recording": "recording",
+            "recording_done": "downloading",
+            "done": "downloading",
+        }
+        new_stage = mapping.get(code, last_stage)
+        if new_stage != last_stage:
+            meta = read_json(mdir / "meeting.json", default={}) or {}
+            meta["stage"] = new_stage
+            write_json(mdir / "meeting.json", meta)
+            last_stage = new_stage
+        if code == "done" or code == "recording_done":
+            # Recordings should be available now; run the pipeline.
+            await process_meeting(client_name, meeting_id)
+            return
+        if code in ("call_ended", "fatal"):
+            meta = read_json(mdir / "meeting.json", default={}) or {}
+            meta["stage"] = "error"
+            meta["status"] = "error"
+            meta["error"] = f"Recall status: {code}"
+            write_json(mdir / "meeting.json", meta)
+            return
+        await asyncio.sleep(10)
 
 
 @app.get("/api/clients/{name}/meetings/{meeting_id}/status")
@@ -829,9 +908,55 @@ async def download_sow(name: str, filename: str):
 # --- Webhook (stubbed for Recall.ai) --------------------------------------
 @app.post("/api/webhook/recall")
 async def recall_webhook(payload: dict):
-    """Stub for Recall.ai webhook. In production wires to process_meeting."""
+    """Recall.ai bot.done webhook → kicks off the real processing pipeline.
+
+    Signature verification is intentionally not implemented in this build;
+    add Svix HMAC SHA-256 verification before production.
+    """
     logger.info("Recall webhook received: %s", json.dumps(payload)[:300])
+    try:
+        event_type = payload.get("event") or payload.get("type")
+        data = payload.get("data") or {}
+        bot = data.get("bot") or data
+        bot_id = bot.get("id") or data.get("bot_id")
+        if event_type and "done" in event_type and bot_id:
+            # Find which meeting this bot belongs to
+            for cdir in DATA_DIR.iterdir():
+                if not cdir.is_dir():
+                    continue
+                mdir = cdir / "meetings"
+                if not mdir.exists():
+                    continue
+                for m in mdir.iterdir():
+                    meta = read_json(m / "meeting.json", default={}) or {}
+                    if meta.get("bot_id") == bot_id:
+                        from pipeline import process_meeting
+
+                        asyncio.create_task(process_meeting(cdir.name, m.name))
+                        return {"ok": True, "processing": f"{cdir.name}/{m.name}"}
+    except Exception as e:
+        logger.exception("webhook handler error: %s", e)
     return {"ok": True}
+
+
+class ReprocessRequest(BaseModel):
+    meeting_id: str
+
+
+@app.post("/api/clients/{name}/meetings/{meeting_id}/reprocess")
+async def reprocess(name: str, meeting_id: str):
+    """Re-run the real pipeline on an existing meeting folder (offline fallback).
+
+    Useful for demos where you've placed a video.mp4 + audio.mp3 directly
+    into the folder.
+    """
+    m = meeting_dir(name, meeting_id)
+    if not m.exists():
+        raise HTTPException(status_code=404, detail="Meeting not found")
+    from pipeline import process_meeting
+
+    asyncio.create_task(process_meeting(name, meeting_id))
+    return {"ok": True, "processing": f"{name}/{meeting_id}"}
 
 
 # --- Startup: seed Honda data --------------------------------------------

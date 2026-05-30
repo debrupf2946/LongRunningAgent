@@ -1,0 +1,25 @@
+{
+  "events": [
+    {
+      "t_start": 12,
+      "t_end": 30,
+      "topic": "Pricing",
+      "kind": "discussion",
+      "text": "Confirmed per-unit pricing with volume tier."
+    },
+    {
+      "t_start": 184,
+      "t_end": 240,
+      "topic": "Pricing",
+      "kind": "slide_change",
+      "text": "Slide 2: Pricing Model"
+    },
+    {
+      "t_start": 365,
+      "t_end": 420,
+      "topic": "Timeline",
+      "kind": "decision",
+      "text": "Phase plan accepted."
+    }
+  ]
+}

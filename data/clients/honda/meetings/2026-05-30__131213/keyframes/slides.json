@@ -1,0 +1,22 @@
+{
+  "slides": [
+    {
+      "frame": "frame_0001.jpg",
+      "t": 32,
+      "title": "Agenda",
+      "description": "Opening slide outlining today's topics: scope, pricing, timeline."
+    },
+    {
+      "frame": "frame_0003.jpg",
+      "t": 184,
+      "title": "Pricing Model",
+      "description": "Detailed per-unit pricing with volume tiers."
+    },
+    {
+      "frame": "frame_0005.jpg",
+      "t": 365,
+      "title": "Timeline",
+      "description": "Phase plan with milestones over the next 12 weeks."
+    }
+  ]
+}

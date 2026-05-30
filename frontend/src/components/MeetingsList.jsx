@@ -74,6 +74,14 @@ export default function MeetingsList({ clientName, refreshKey, onOpen }) {
 }
 
 export function StatusBadge({ stage, status }) {
+  if (status === "error" || stage === "error") {
+    return (
+      <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-red-50 text-status-recording text-[10px] font-medium border border-red-100 uppercase tracking-wider">
+        <span className="w-1.5 h-1.5 rounded-full bg-status-recording" />
+        Error
+      </span>
+    );
+  }
   if (status === "done" || stage === "complete") {
     return (
       <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-50 text-status-success text-[10px] font-medium border border-emerald-100 uppercase tracking-wider">
