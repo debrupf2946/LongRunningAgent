@@ -1,6 +1,17 @@
 {
   "events": [
     {
+      "id": "089fe629-3d0a-4a0a-b85f-de661e196e1c",
+      "ts": "2026-05-30T14:41:06.373764+00:00",
+      "type": "sow_generated",
+      "title": "SOW v7 generated",
+      "summary": "New SOW draft created with 5 pages.",
+      "ref": {
+        "version": "v7",
+        "filename": "SOW_draft_v7.pdf"
+      }
+    },
+    {
       "id": "cb397c79-7b7e-466c-967d-a05d6459b815",
       "ts": "2026-05-30T14:38:51.706895+00:00",
       "type": "sow_generated",

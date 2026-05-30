@@ -812,8 +812,15 @@ async def generate_sow_internal(name: str) -> dict:
     cdir = client_dir(name)
     sow_dir = cdir / "sow"
     sow_dir.mkdir(exist_ok=True)
-    existing = sorted([p.name for p in sow_dir.glob("SOW_draft_v*.pdf")])
-    version = f"v{len(existing) + 1}"
+    import re
+
+    existing_versions = []
+    for p in sow_dir.glob("SOW_draft_v*.pdf"):
+        m = re.search(r"_v(\d+)$", p.stem)
+        if m:
+            existing_versions.append(int(m.group(1)))
+    next_v = (max(existing_versions) if existing_versions else 0) + 1
+    version = f"v{next_v}"
     out_path = sow_dir / f"SOW_draft_{version}.pdf"
 
     info = read_json(cdir / "client.json", default={}) or {}
